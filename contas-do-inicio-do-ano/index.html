@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contas do início do ano</title>
+<meta name="claude:search" content="Calculadora gratuita e simples, em português, para decidir se vale pagar IPVA, IPTU, matrícula e outras contas do início do ano à vista ou parcelado. A pessoa copia do boleto o valor à vista, o número e o valor das parcelas, escolhe onde o dinheiro está guardado e vê a melhor opção em linguagem simples, quanto sai do caixa por mês e quanto guardar para o próximo ano. Visual azul-marinho e verde-petróleo da marca Noventrail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--ink:light-dark(#13293d,#e8eef3);--mute:light-dark(#5b6b7a,#9fb0bf);--navy:#13293d;--teal:light-dark(#1e7b74,#3fb3a8);--line:light-dark(#dfe5ea,#26384a);--panel:light-dark(#f4f7f9,#152330);--win:light-dark(#e3f4f1,#123a36);--warn:light-dark(#fdf1e4,#3a2a16);--amber:light-dark(#9a4a07,#f0a35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin-inline:auto}
+h1,h2,h3{line-height:1.1;margin:0 0 10px}
+button,input,select{font:inherit}
+input,select{font-size:17px;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff}
+header .brand{font-weight:800;letter-spacing:.02em;opacity:.85;margin-bottom:18px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:18ch}
+header p{max-width:60ch;color:#cfe3ea;margin:0}
+</style>
+<header class="band"><div class="wrap">
+  <div class="brand">Noventrail</div>
+  <h1>À vista ou parcelado?</h1>
+  <p>Pegue o boleto ou carnê do IPVA, do IPTU, da escola. Copie os valores que estão escritos nele e a calculadora diz qual forma de pagar deixa mais dinheiro no seu bolso. Sem fórmula, sem conta de cabeça.</p>
+</div></header>
+
+<style>
+.step{display:grid;gap:14px;margin-bottom:36px}
+.step h2{font-size:24px}
+.step h2 span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-size:18px;margin-right:8px;vertical-align:2px}
+.hint{color:var(--mute);margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;min-height:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+.opt b{display:block}
+.opt small{color:var(--mute);font-size:14px}
+.opt:has(input:checked){border-color:var(--teal);background:var(--win)}
+.other{display:none;max-width:280px}
+.other.show{display:block}
+.cards{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.card .top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.card .top input{font-weight:700;background:transparent;border-color:transparent;padding-left:4px}
+.card .top input:hover{border-color:var(--line)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fields label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--win)}
+.verdict.warn{background:var(--warn)}
+.verdict b{color:var(--teal)}
+.verdict.warn b{color:var(--amber)}
+.verdict p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.del{border:0;background:none;color:var(--mute);min-height:44px;min-width:44px;cursor:pointer;font-size:22px;margin-left:auto}
+.add{justify-self:start;min-height:46px;padding:8px 18px;border-radius:8px;border:2px solid var(--teal);background:none;color:var(--teal);font-weight:700;cursor:pointer}
+</style>
+<main class="band"><div class="wrap">
+  <section class="step">
+    <h2><span>1</span>Onde está o dinheiro dessas contas hoje?</h2>
+    <p class="hint">Escolha o que mais parece com a sua situação.</p>
+    <div class="opts" id="opts">
+      <label class="opt"><input type="radio" name="onde" value="corrente"><span><b>Na conta corrente</b><small>parado, sem render</small></span></label>
+      <label class="opt"><input type="radio" name="onde" value="poupanca"><span><b>Na poupança</b><small>premissa: cerca de 8% ao ano</small></span></label>
+      <label class="opt"><input type="radio" name="onde" value="cdb"><span><b>Numa conta que rende</b><small>CDB, Tesouro Selic, conta digital que rende 100% do CDI. Premissa: cerca de 11% ao ano</small></span></label>
+      <label class="opt"><input type="radio" name="onde" value="semdinheiro"><span><b>Não tenho o valor todo agora</b><small>vou pagando com o salário</small></span></label>
+    </div>
+    <details><summary class="hint" style="cursor:pointer">Sei quanto o meu dinheiro rende (opcional; não vale para quem marcou "não tenho o valor todo")</summary>
+      <label class="hint" style="display:grid;gap:4px;max-width:280px;margin-top:8px">Rendimento por ano, já sem imposto (%)
+        <input id="outro" type="number" step="0.1" min="0" inputmode="decimal" placeholder="ex.: 10,5"></label>
+    </details>
+  </section>
+
+  <section class="step">
+    <h2><span>2</span>Copie os valores do boleto</h2>
+    <p class="hint">Os valores abaixo são só um exemplo: troque pelos seus. Se a conta não tiver parcelamento, deixe "1" em parcelas.</p>
+    <div class="cards" id="cards"></div>
+    <button class="add" id="add" type="button">+ Adicionar outra conta</button>
+  </section>
+</div></main>
+
+<style>
+.res{background:var(--panel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px}
+.kpi b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--teal)}
+.kpi span{color:var(--mute)}
+.bars{display:grid;gap:6px;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:16px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--teal)}
+.bar .v{text-align:right;white-space:nowrap}
+.alert{background:var(--warn);border-radius:10px;padding:12px 14px;margin-top:16px}
+</style>
+<section class="band res"><div class="wrap">
+  <h2 id="headline" style="font-size:clamp(24px,3.4vw,34px)">Resultado</h2>
+  <div class="kpis">
+    <div class="kpi"><b id="k1">R$ 0</b><span id="k1l">de economia estimada escolhendo, em cada conta, a opção de menor custo</span></div>
+    <div class="kpi"><b id="k2">R$ 0</b><span>no mês mais pesado</span></div>
+    <div class="kpi"><b id="k3">R$ 0</b><span>meta estimada por mês, de fevereiro a dezembro, para pagar à vista no ano que vem, se os valores se mantiverem</span></div>
+  </div>
+  <h3 style="font-size:20px">Quanto sai do seu bolso em cada mês</h3>
+  <div class="bars" id="bars"></div>
+  <div id="alert"></div>
+</div></section>
+
+<style>
+.cta{background:var(--navy);color:#fff}
+.cta h2{font-size:clamp(26px,3.5vw,36px);max-width:24ch}
+.cta p{color:#cfe3ea;max-width:60ch}
+.cta a{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:10px;background:#3fb3a8;color:#0b1d2b;font-weight:800;text-decoration:none;min-height:46px}
+footer{font-size:14px;color:var(--mute)}
+</style>
+<section class="band cta"><div class="wrap">
+  <h2>Em 2027, quem manda nas suas dívidas é você</h2>
+  <p>Ter dívida não é o problema. O problema é não saber quanto ela pesa no mês. O Controle Financeiro + Plano para Sair das Dívidas mostra para onde vai o seu dinheiro, se as parcelas cabem no seu orçamento e, se você quiser antecipar, em quantos meses quita o que deve. Funciona no Google Planilhas e no Excel.</p>
+  <a href="https://go.hotmart.com/H109110417G?dp=1" target="_blank" rel="noopener">Conhecer o Controle Financeiro</a>
+</div></section>
+<footer class="band"><div class="wrap">
+  Simulação educativa, não é recomendação financeira. Os rendimentos das opções são premissas ilustrativas, aproximadas para dezembro de 2026; o rendimento real varia. A calculadora considera o pagamento à vista na data do 1º vencimento e as parcelas a cada mês. Confira datas e valores no boleto ou no site oficial do seu estado, município ou escola. Noventrail.
+</div></footer>
+
+<script>
+{
+const M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ml=j=>j<12?M[j]:M[j-12]+'/28';
+const RATE={corrente:0,poupanca:8,cdb:11};
+const TIE=0.5; // diferença abaixo de R$ 0,50 = equivalente
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const pct=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAXV=10000000; // limite plausível por conta
+const num=v=>v===''||v===null||v===undefined?NaN:+v;
+let state={onde:'cdb',outro:'',bills:[
+ {n:'IPVA',a:2328,p:5,q:480,m:0},
+ {n:'IPTU',a:1710,p:10,q:180,m:1},
+ {n:'Matrícula escolar',a:900,p:1,q:900,m:0},
+ {n:'Material escolar',a:650,p:3,q:216.67,m:0},
+ {n:'Seguro do carro',a:2112,p:4,q:550,m:2}
+]};
+const cards=document.getElementById('cards'),outro=document.getElementById('outro');
+const semDinheiro=()=>state.onde==='semdinheiro';
+// taxa: a personalizada só vale quando a pessoa tem o dinheiro (NC-SAZ-002)
+function rateInfo(){
+  if(semDinheiro())return {ok:true,r:0};
+  if(String(state.outro).trim()!==''){const r=num(state.outro);if(!isFinite(r)||r<0||r>50)return {ok:false};return {ok:true,r};}
+  return {ok:true,r:RATE[state.onde]??0};
+}
+// validação (NC-SAZ-003)
+function validate(b){
+  const a=num(b.a),p=num(b.p),q=num(b.q),m=num(b.m);
+  if(!isFinite(a)||a<=0)return 'Preencha o valor à vista (maior que zero).';
+  if(a>MAXV)return 'Valor à vista acima do limite desta calculadora (R$ 10 milhões).';
+  if(!isFinite(p)||!Number.isInteger(p)||p<1||p>12)return 'Parcelas: use um número inteiro de 1 a 12.';
+  if(p>1&&(!isFinite(q)||q<=0))return 'Preencha o valor de cada parcela (maior que zero).';
+  if(p>1&&q>MAXV)return 'Valor da parcela acima do limite desta calculadora (R$ 10 milhões).';
+  if(!Number.isInteger(m)||m<0||m>5)return 'Escolha o mês do 1º vencimento.';
+  return null;
+}
+function calc(b,im){
+  const aC=Math.round(+b.a*100),p=+b.p,qC=p>1?Math.round(+b.q*100):aC,totC=qC*p,m=+b.m;
+  const a=aC/100,q=qC/100,tot=totC/100;
+  let pv=0;for(let k=0;k<p;k++)pv+=q/Math.pow(1+im,k);
+  const disc=1-a/tot,be=1-pv/tot,diff=pv-a;
+  let best;
+  if(p===1)best='unica';
+  else if(semDinheiro())best='parc';
+  else if(Math.abs(diff)<TIE)best='empate';
+  else best=diff>0?'vista':'parc';
+  return {a,p,q,tot,pv,disc,be,diff,best,m,aC,totC};
+}
+function draw(){
+  cards.innerHTML=state.bills.map((b,i)=>`<div class="card" data-i="${i}">
+    <div class="top"><input aria-label="Nome da conta" data-k="n" value="${esc(b.n)}"><button class="del" type="button" aria-label="Remover ${esc(b.n)}" data-del="${i}">×</button></div>
+    <div class="fields">
+      <label>Valor à vista (R$)<input type="number" min="0" step="0.01" inputmode="decimal" data-k="a" value="${esc(b.a)}"></label>
+      <label>Em quantas parcelas?<input type="number" min="1" max="12" step="1" inputmode="numeric" data-k="p" value="${esc(b.p)}"></label>
+      <label>Valor de cada parcela (R$)<input type="number" min="0" step="0.01" inputmode="decimal" data-k="q" value="${esc(b.q)}"></label>
+      <label>Mês do 1º vencimento<select data-k="m">${M.slice(0,6).map((x,j)=>`<option value="${j}"${+b.m===j?' selected':''}>${x}</option>`).join('')}</select></label>
+    </div>
+    <div class="verdict" data-o="v"></div></div>`).join('');
+  update();
+}
+function update(){
+  const ri=rateInfo(),im=ri.ok?Math.pow(1+ri.r/100,1/12)-1:0;
+  const flow=Array(24).fill(0);let gain=0,vistaTot=0,valid=0,invalid=0,acresc=false,anyCost=false;
+  state.bills.forEach((b,i)=>{
+    const card=cards.querySelector(`.card[data-i="${i}"]`),el=card?.querySelector('[data-o=v]');
+    const qIn=card?.querySelector('[data-k=q]');if(qIn)qIn.disabled=+b.p===1;
+    const err=validate(b);
+    if(err){invalid++;if(el){el.className='verdict warn';el.innerHTML=`<b>${err}</b><p>Esta conta fica fora do resultado até ser corrigida.</p>`;}return;}
+    const r=calc(b,im);
+    if(r.p>1&&r.totC<r.aC){invalid++;if(el){el.className='verdict warn';el.innerHTML=`<b>Confira os valores:</b> as parcelas somam ${brl(r.tot)}, menos que o valor à vista.<p>Esta conta fica fora do resultado até ser corrigida.</p>`;}return;}
+    if(!ri.ok){if(el){el.className='verdict warn';el.innerHTML='<b>Aguardando um rendimento válido</b> (veja o aviso no resultado).';}return;}
+    valid++;vistaTot+=r.a;
+    if(r.best==='parc')for(let k=0;k<r.p;k++)flow[r.m+k]+=r.q;else flow[r.m]+=r.a;
+    if(r.best==='vista'||r.best==='parc'&&!semDinheiro()){gain+=Math.abs(r.diff);anyCost=true;}
+    if(r.best==='empate')anyCost=true;
+    const extra=r.p>1&&(r.totC-r.aC)>r.aC*0.15;if(extra)acresc=true;
+    const dTxt=r.p>1?(r.disc>0.0005?`O desconto à vista é de ${brl(r.tot-r.a)} (${pct(r.disc*100)}).`:'Não há desconto para pagar à vista.'):'';
+    let h;
+    if(r.best==='unica')h=`<b>Pagamento único de ${brl(r.a)} em ${ml(r.m)}.</b>`;
+    else if(r.best==='empate')h=`<b>As duas opções têm custo estimado praticamente igual.</b><p>${dTxt} Escolha a que for mais confortável para o seu orçamento. No quadro mensal, consideramos o pagamento à vista.</p>`;
+    else if(r.best==='vista')h=`<b>À vista tem o menor custo estimado:</b> cerca de ${brl(r.diff)} a menos que parcelar.<p>${dTxt} Pela premissa de rendimento escolhida, ele vale mais do que o dinheiro renderia durante as ${r.p} parcelas.</p>`;
+    else if(semDinheiro())h=`<b>Parcelar em ${r.p}× de ${brl(r.q)} distribui o pagamento ao longo dos meses.</b><p>Confira se as parcelas cabem no seu orçamento mensal. ${dTxt} Pegar empréstimo ou usar cheque especial para pagar à vista costuma custar mais do que esse desconto.</p>`;
+    else h=`<b>Parcelar tem o menor custo estimado:</b> cerca de ${brl(-r.diff)} a menos, deixando o dinheiro rendendo.<p>${dTxt} Pela premissa escolhida, o à vista só compensaria com desconto acima de ${pct(r.be*100)}.</p>`;
+    if(extra)h+=`<p>As parcelas somam ${pct((r.tot/r.a-1)*100)} a mais que o à vista. Um acréscimo desse tamanho pode indicar juros: confira no boleto.</p>`;
+    if(el){el.className='verdict';el.innerHTML=h;}
+  });
+  if(!ri.ok){
+    ['k1','k2','k3'].forEach(k=>document.getElementById(k).textContent='—');
+    document.getElementById('k1l').textContent='indisponível até o rendimento ser corrigido';
+    document.getElementById('headline').textContent='Confira o rendimento digitado';
+    document.getElementById('bars').innerHTML='<p>Resultado indisponível.</p>';
+    document.getElementById('alert').innerHTML='<div class="alert"><b>Rendimento inválido:</b> no campo opcional, use um número de 0 a 50 ou apague o valor para usar a opção marcada.</div>';
+    window.claude?.hot?.snapshot?.(()=>state);return;
+  }
+  const last=flow.reduce((l,v,j)=>v>0?j:l,-1),mx=Math.max(...flow,1),peak=Math.max(...flow),top=flow.indexOf(peak);
+  document.getElementById('bars').innerHTML=last<0?'<p>Preencha pelo menos uma conta válida.</p>':flow.slice(0,last+1).map((v,j)=>v>0?`<div class="bar"><span>${ml(j)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><span class="v">${brl0(v)}</span></div>`:'').join('')+(last>11?'<p class="hint" style="font-size:14px">Meses marcados com /28 são parcelas que passam para o ano seguinte.</p>':'');
+  const k1=document.getElementById('k1'),k1l=document.getElementById('k1l');
+  if(semDinheiro()){k1.textContent='—';k1l.textContent='sem economia calculada: o parcelamento foi indicado por falta de saldo, não por custo';}
+  else{k1.textContent=anyCost?brl0(gain):'—';k1l.textContent='de economia estimada escolhendo, em cada conta, a opção de menor custo';}
+  document.getElementById('k2').textContent=brl0(peak);
+  document.getElementById('k3').textContent=brl0(vistaTot/11);
+  document.getElementById('headline').textContent=valid===0?'Resultado':(!semDinheiro()&&gain>=1?`Escolhendo a opção de menor custo, a economia estimada é de ${brl0(gain)}. O mês mais pesado é ${ml(top)}.`:`O mês mais pesado é ${ml(top)}.`);
+  const notes=[];
+  if(invalid)notes.push(`<b>${invalid} conta(s) com dados a conferir</b> ficaram fora do resultado.`);
+  if(semDinheiro())notes.push('<b>Dica:</b> a meta do quadro "por mês", guardada a partir de fevereiro, ajuda a pagar à vista no ano que vem e aproveitar os descontos. É uma estimativa: os valores do ano que vem podem mudar.');
+  else if(acresc)notes.push('<b>Atenção:</b> alguma conta tem parcelas que somam bem mais que o à vista. Isso pode indicar juros: confira no boleto.');
+  document.getElementById('alert').innerHTML=notes.map(n=>`<div class="alert">${n}</div>`).join('');
+  window.claude?.hot?.snapshot?.(()=>state);
+}
+cards.addEventListener('input',e=>{const k=e.target.dataset.k,c=e.target.closest('.card');if(!k||!c)return;const b=state.bills[+c.dataset.i];b[k]=k==='n'?e.target.value:e.target.value===''?'':+e.target.value;update();});
+cards.addEventListener('click',e=>{const i=e.target.dataset.del;if(i===undefined)return;state.bills.splice(+i,1);draw();});
+document.getElementById('add').addEventListener('click',()=>{state.bills.push({n:'Nova conta',a:'',p:1,q:'',m:0});draw();});
+document.getElementById('opts').addEventListener('change',e=>{state.onde=e.target.value;update();});
+outro.addEventListener('input',()=>{state.outro=outro.value;update();});
+function start(d){if(d&&Array.isArray(d.bills)&&d.onde)state=d;
+  document.querySelectorAll('input[name=onde]').forEach(r=>r.checked=r.value===state.onde);outro.value=state.outro;draw();}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
